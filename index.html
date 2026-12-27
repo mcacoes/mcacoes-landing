@@ -10,6 +10,8 @@
 <meta property="og:title" content="PCX ou R$ 15.000 | MC Ações">
 <meta property="og:description" content="Concorra a uma Honda PCX ou R$ 15.000.">
 <meta property="og:image" content="https://mcacoes.vercel.app/pcx.jpg">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preload" as="image" href="pcx-720.webp" imagesrcset="pcx-720.webp 720w, pcx.webp 1080w" imagesizes="(max-width:520px) 100vw, 488px" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Space+Grotesk:wght@700&display=swap&text=Participe%20aqui%E2%86%92Quero" rel="stylesheet" media="print" onload="this.media='all'">
@@ -82,9 +84,64 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
     }catch(e){}
   }
   if(document.readyState==='complete')setTimeout(track,300);else window.addEventListener('load',function(){setTimeout(track,300);});
+  // Rastreamento próprio: o MESMO do site principal (/api/t). A visita aparece no painel, com origem, aparelho, cliques, rolagem e tempo.
+  var T=(function(){
+    var API='https://mcacoes.com.br/api/t',PATH='/landing-vercel';
+    function rnd(){var a='';try{var u=new Uint8Array(9);crypto.getRandomValues(u);for(var i=0;i<u.length;i++)a+=(u[i]%36).toString(36);}catch(e){a=Math.random().toString(36).slice(2,11);}return a+Date.now().toString(36).slice(-4);}
+    function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;}
+    function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;}
+    var vid=ls('lp_v'),nv=0;if(!vid){vid=rnd();ls('lp_v',vid);nv=1;}
+    var sid=ss('lp_s'),last=+ss('lp_st')||0,fresh=false;
+    if(!sid||Date.now()-last>30*60000){sid=rnd();fresh=true;ss('lp_s',sid);}
+    var q=[],ctxSent=!fresh,timer=null,actMs=0,actFrom=document.visibilityState==='visible'?Date.now():0,lastScroll=0,seen={};
+    function ctx(){var p=new URLSearchParams(location.search),k=p.get('fbclid')?'fbclid':p.get('gclid')?'gclid':p.get('ttclid')?'ttclid':(p.get('click_id')||p.get('kwai_click_id'))?'kwai':'';
+      return{u:{s:p.get('utm_source')||'',m:p.get('utm_medium')||'',c:p.get('utm_campaign')||'',n:p.get('utm_content')||'',t:p.get('utm_term')||''},r:document.referrer||'',k:k,a:p.get('ref')||'',w:screen.width,h:screen.height,l:navigator.language||'',lp:PATH,nv:nv};}
+    var CTX0=ctx();
+    function secs(){return Math.round((actMs+(actFrom?Date.now()-actFrom:0))/1000);}
+    function send(beacon){
+      if(!q.length&&ctxSent)return;
+      var body={sid:sid,vid:vid,ev:q.splice(0,40)};if(!ctxSent){body.ctx=CTX0;ctxSent=true;}
+      var j=JSON.stringify(body);
+      try{
+        if(beacon&&navigator.sendBeacon){if(navigator.sendBeacon(API,new Blob([j],{type:'text/plain'})))return;}
+        fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:j,keepalive:true}).catch(function(){});
+      }catch(e){}
+    }
+    function ev(t,l,v){
+      ss('lp_st',String(Date.now()));
+      q.push({t:t,p:PATH,l:l==null?undefined:String(l).slice(0,60),v:v==null?undefined:String(v).slice(0,40)});
+      if(q.length>=20){clearTimeout(timer);timer=null;send();return;}
+      if(!timer)timer=setTimeout(function(){timer=null;send();},2000);
+    }
+    function leave(){q.push({t:'time',v:secs()});send(true);}
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='hidden'){if(actFrom){actMs+=Date.now()-actFrom;actFrom=0;}leave();}
+      else{actFrom=Date.now();}
+    });
+    window.addEventListener('pagehide',leave);
+    setInterval(function(){if(document.visibilityState==='visible'){q.push({t:'time',v:secs()});send();}},15000);
+    window.addEventListener('scroll',function(){
+      var n=Date.now();if(n-lastScroll<400)return;lastScroll=n;
+      var h=document.documentElement.scrollHeight-innerHeight;if(h<60)return;var pc=Math.round((scrollY/h)*100),m=pc>=98?100:pc>=75?75:pc>=50?50:pc>=25?25:0;
+      if(m&&!seen[m]){seen[m]=1;ev('scroll',null,m);}
+    },{passive:true});
+    window.addEventListener('error',function(e){ev('err',((e.message||'erro')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)).slice(0,80));});
+    // visita: página vista + campanha PCX (liga a visita à rifa no painel)
+    ev('view',PATH);ev('camp','pcx');
+    return{ev:ev,send:send};
+  })();
+  // eventos extras para Meta e Clarity (tempo, botão visto, saída)
+  var t0=Date.now(),sent={};
+  function ev2(n,p){if(sent[n])return;sent[n]=1;try{window.fbq&&fbq('trackCustom',n,p||{});}catch(e){}try{window.clarity&&clarity('event',n);}catch(e){}}
+  [[5,'Tempo5s'],[15,'Tempo15s'],[30,'Tempo30s'],[60,'Tempo60s']].forEach(function(x){setTimeout(function(){if(!document.hidden)ev2(x[1]);},x[0]*1000);});
+  setTimeout(function(){try{window.fbq&&fbq('track','ViewContent',{content_name:'Landing PCX'});}catch(e){}},3000);
+  try{var bt=document.querySelector('.btn');if('IntersectionObserver'in window&&bt){new IntersectionObserver(function(en,o){if(en[0].isIntersecting){ev2('VeuBotao');T.ev('click','Viu o botão Participe aqui');o.disconnect();}},{threshold:.6}).observe(bt);}}catch(e){}
+  var left=0;function bye(){if(left)return;left=1;var sec=Math.round((Date.now()-t0)/1000);try{window.clarity&&clarity('set','segundos_na_pagina',String(sec));}catch(e){}try{window.fbq&&fbq('trackCustom','Saiu',{segundos:sec,clicou:!!sent.Clicou});}catch(e){}}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)bye();});window.addEventListener('pagehide',bye);
   // Clique no botão: registra antes de sair para o site principal.
   document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){
-    try{window.fbq&&fbq('trackCustom','LandingClick',{origem:a.classList.contains('mini')?'topo':'botao'});}catch(e){}
+    try{T.ev('click',a.classList.contains('mini')?'Quero participar (topo)':'Participe aqui (botão)');T.send(true);}catch(e){}
+    try{sent.Clicou=1;window.fbq&&fbq('trackCustom','LandingClick',{origem:a.classList.contains('mini')?'topo':'botao'});}catch(e){}
     try{window.clarity&&clarity('event','clique_participar');}catch(e){}
   });});
 })();
