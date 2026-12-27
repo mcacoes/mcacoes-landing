@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PCX ou R$ 15.000 | MC Ações</title>
-<meta name="claude:search" content="Landing page curta e mobile da rifa online Honda PCX ou R$ 15.000 do MC Ações. Mostra o logotipo, um carrossel de fotos da moto com cantos arredondados e um grande botão verde que leva ao site principal. Visual escuro azul-marinho e verde, igual ao site de rifas.">
+<meta name="claude:search" content="Landing page curta e mobile da rifa online Honda PCX ou R$ 15.000 do MC Ações. Mostra o logotipo, uma imagem única estilizada da moto com cantos arredondados e um grande botão verde que leva ao site principal. Visual escuro azul-marinho e verde, igual ao site de rifas.">
 <meta name="description" content="Concorra a uma Honda PCX ou R$ 15.000 no MC Ações.">
 <meta name="theme-color" content="#141414">
 <meta property="og:title" content="PCX ou R$ 15.000 | MC Ações">
 <meta property="og:description" content="Concorra a uma Honda PCX ou R$ 15.000.">
-<meta property="og:image" content="https://mcacoes.com.br/media/pcxd-04.jpg">
+<meta property="og:image" content="https://mcacoes.vercel.app/pcx.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -25,11 +25,7 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
 .mini{flex:none;height:40px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 14px Inter,sans-serif;display:flex;align-items:center;box-shadow:0 4px 14px rgba(33,168,100,.35)}
 .card{max-width:520px;margin:0 auto;background:var(--card);padding:16px 16px max(36px,env(safe-area-inset-bottom,0px))}
 .hero{position:relative;aspect-ratio:4/5;border-radius:28px;background:linear-gradient(150deg,#2a3652,#161e2d 70%);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-.track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y}
-.track::-webkit-scrollbar{display:none}
-.track img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
-.counter{position:absolute;top:16px;right:12px;z-index:3;display:flex;align-items:center;gap:8px;background:rgba(40,40,44,.82);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;color:#fff}
-.counter button{width:24px;height:24px;border-radius:50%;border:0;background:none;color:#fff;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.pic{display:block;width:100%;height:100%;object-fit:cover}
 .sec{padding:20px 0 0}
 .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:76px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 24px "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;box-shadow:0 0 0 0 rgba(33,168,100,.6),0 10px 28px rgba(22,123,74,.5);animation:pulse 1.8s infinite;transition:transform .15s}
 .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
@@ -55,8 +51,7 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
 
 <main class="card">
   <section class="hero">
-    <div class="track" id="track"><img src="https://mcacoes.com.br/media/pcxd-01.jpg" alt="Honda PCX azul" onerror="this.remove()"><img src="https://mcacoes.com.br/media/pcxd-02.jpg" alt="Honda PCX azul" onerror="this.remove()"><img src="https://mcacoes.com.br/media/pcxd-03.jpg" alt="Honda PCX azul" onerror="this.remove()"><img src="https://mcacoes.com.br/media/pcxd-04.jpg" alt="Honda PCX azul" onerror="this.remove()"><img src="https://mcacoes.com.br/media/pcxd-05.jpg" alt="Honda PCX azul" onerror="this.remove()"><img src="https://mcacoes.com.br/media/pcxd-06.jpg" alt="Honda PCX azul" onerror="this.remove()"><img src="https://mcacoes.com.br/media/pcxd-07.jpg" alt="Honda PCX azul" onerror="this.remove()"><img src="https://mcacoes.com.br/media/pcxd-08.jpg" alt="Honda PCX azul" onerror="this.remove()"></div>
-    <div class="counter"><button type="button" id="prev" aria-label="Anterior">‹</button><span><span id="cur">1</span>/<span id="tot">8</span></span><button type="button" id="next" aria-label="Próxima">›</button></div>
+    <img class="pic" src="pcx.jpg" alt="Honda PCX ou R$ 15K">
   </section>
   <div class="sec"><a class="btn cta" href="https://mcacoes.com.br/pcx">Participe aqui <span aria-hidden="true">→</span></a></div>
 </main>
@@ -65,14 +60,6 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
 (function(){
   // Repassa utm_* e fbclid do anúncio para o site principal, para a venda continuar ligada à campanha.
   try{var q=location.search;if(q)document.querySelectorAll('a.cta').forEach(function(a){a.href=a.href.split('?')[0]+q;});}catch(e){}
-  var t=document.getElementById('track');
-  function n(){return t.querySelectorAll('img').length||1}
-  function upd(){document.getElementById('tot').textContent=n();document.getElementById('cur').textContent=Math.min(n(),Math.round(t.scrollLeft/t.clientWidth)+1)}
-  function go(d){t.scrollTo({left:Math.max(0,Math.min(n()-1,Math.round(t.scrollLeft/t.clientWidth)+d))*t.clientWidth,behavior:'smooth'})}
-  t.addEventListener('scroll',upd,{passive:true});
-  document.getElementById('prev').onclick=function(){go(-1)};
-  document.getElementById('next').onclick=function(){go(1)};
-  window.addEventListener('load',upd);setTimeout(upd,1200);
 })();
 </script>
 </body>
