@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>PCX ou R$ 15.000 | MC Ações</title>
 <meta name="claude:search" content="Landing page curta e mobile da rifa online Honda PCX ou R$ 15.000 do MC Ações. Mostra o logotipo, uma imagem única estilizada da moto com cantos arredondados e um grande botão verde que leva ao site principal. Visual escuro azul-marinho e verde, igual ao site de rifas.">
 <meta name="description" content="Concorra a uma Honda PCX ou R$ 15.000 no MC Ações.">
@@ -10,28 +10,29 @@
 <meta property="og:title" content="PCX ou R$ 15.000 | MC Ações">
 <meta property="og:description" content="Concorra a uma Honda PCX ou R$ 15.000.">
 <meta property="og:image" content="https://mcacoes.vercel.app/pcx.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" href="pcx-720.webp" imagesrcset="pcx-720.webp 720w, pcx.webp 1080w" imagesizes="(max-width:520px) 100vw, 488px" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Space+Grotesk:wght@700&display=swap&text=Participe%20aqui%E2%86%92Quero" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--header:#141414;--card:#161e2d;--card-2:#1b2538;--fg:#f0f2f5;--muted:#a7b1be;--badge:#22774d;--pill:#05080d;--g1:#21a864;--g2:#167b4a;color-scheme:dark}
-*{box-sizing:border-box}
-html{background:var(--header)}
-body{margin:0;background:var(--card);color:var(--fg);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-top:calc(64px + env(safe-area-inset-top,0px));min-height:100vh}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--header);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-y;overscroll-behavior:none}
+body{margin:0;background:var(--card);color:var(--fg);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-top:calc(64px + env(safe-area-inset-top,0px));min-height:100vh;overflow-x:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 h1{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
 a{color:inherit;text-decoration:none}
 header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env(safe-area-inset-top,0px));background:var(--header);box-shadow:0 1px 2px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
 .logo-svg{height:34px;width:auto;display:block}
-.mini{flex:none;height:40px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 14px Inter,sans-serif;display:flex;align-items:center;box-shadow:0 4px 14px rgba(33,168,100,.35)}
+.mini{touch-action:manipulation;flex:none;height:40px;padding:0 18px;border-radius:999px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 14px Inter,sans-serif;display:flex;align-items:center;box-shadow:0 4px 14px rgba(33,168,100,.35)}
 .card{max-width:520px;margin:0 auto;background:var(--card);padding:16px 16px max(36px,env(safe-area-inset-bottom,0px))}
 .hero{position:relative;aspect-ratio:4/5;border-radius:28px;background:linear-gradient(150deg,#2a3652,#161e2d 70%);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-.pic{display:block;width:100%;height:100%;object-fit:cover}
-.sec{padding:20px 0 0}
-.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:76px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 24px "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;box-shadow:0 0 0 0 rgba(33,168,100,.6),0 10px 28px rgba(22,123,74,.5);animation:pulse 1.8s infinite;transition:transform .15s}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.pic{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.sec{padding:20px 0 0;position:relative}
+.ring{position:absolute;left:0;right:0;bottom:0;height:76px;border-radius:14px;background:#21a864;pointer-events:none;opacity:0;animation:ring 1.8s infinite;will-change:transform,opacity}
+@keyframes ring{0%{opacity:.45;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.05,1.24)}}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:76px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 24px "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;box-shadow:0 10px 28px rgba(22,123,74,.5);transition:transform .15s;touch-action:manipulation}
+.btn::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-150%) skewX(-20deg);animation:shine 3.2s infinite;will-change:transform}
 .btn:active{transform:scale(.98)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(33,168,100,.6),0 10px 28px rgba(22,123,74,.5)}70%{box-shadow:0 0 0 18px rgba(33,168,100,0),0 10px 28px rgba(22,123,74,.5)}100%{box-shadow:0 0 0 0 rgba(33,168,100,0),0 10px 28px rgba(22,123,74,.5)}}
-@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes shine{0%,60%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -51,15 +52,41 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
 
 <main class="card">
   <section class="hero">
-    <img class="pic" src="pcx.jpg" alt="Honda PCX ou R$ 15K">
+    <picture>
+      <source type="image/webp" srcset="pcx-720.webp 720w, pcx.webp 1080w" sizes="(max-width:520px) 100vw, 488px">
+      <img class="pic" src="pcx.jpg" width="1080" height="1350" alt="Honda PCX ou R$ 15K" fetchpriority="high" decoding="async" draggable="false">
+    </picture>
   </section>
-  <div class="sec"><a class="btn cta" href="https://mcacoes.com.br/pcx">Participe aqui <span aria-hidden="true">→</span></a></div>
+  <div class="sec"><span class="ring" aria-hidden="true"></span><a class="btn cta" href="https://mcacoes.com.br/pcx">Participe aqui <span aria-hidden="true">→</span></a></div>
 </main>
 
 <script>
 (function(){
   // Repassa utm_* e fbclid do anúncio para o site principal, para a venda continuar ligada à campanha.
   try{var q=location.search;if(q)document.querySelectorAll('a.cta').forEach(function(a){a.href=a.href.split('?')[0]+q;});}catch(e){}
+  // Sem zoom (iOS ignora user-scalable): bloqueia pinça e toque duplo.
+  ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+  var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<350)e.preventDefault();lt=n;},{passive:false});
+  document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault();},{passive:false});
+  // Rastreamento (mesmos IDs do site principal), carregado só depois da página pronta para não pesar.
+  function track(){
+    try{
+      // Microsoft Clarity
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zw3q8rvfce");
+      window.clarity("set","pagina","landing-vercel");
+      // Meta Pixel
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init','1453732193616049');
+      fbq('track','PageView');
+    }catch(e){}
+  }
+  if(document.readyState==='complete')setTimeout(track,300);else window.addEventListener('load',function(){setTimeout(track,300);});
+  // Clique no botão: registra antes de sair para o site principal.
+  document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){
+    try{window.fbq&&fbq('trackCustom','LandingClick',{origem:a.classList.contains('mini')?'topo':'botao'});}catch(e){}
+    try{window.clarity&&clarity('event','clique_participar');}catch(e){}
+  });});
 })();
 </script>
 </body>
