@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Space+Grotesk:wght@700&display=swap&text=Participe%20aqui%E2%86%92Quero" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--header:#141414;--card:#161e2d;--card-2:#1b2538;--fg:#f0f2f5;--muted:#a7b1be;--badge:#22774d;--pill:#05080d;--g1:#21a864;--g2:#167b4a;color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;cursor:pointer}
 html{background:var(--header);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-y;overscroll-behavior:none}
 body{margin:0;background:var(--card);color:var(--fg);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-top:calc(64px + env(safe-area-inset-top,0px));min-height:100vh;overflow-x:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 h1{font-family:"Space Grotesk",Inter,sans-serif;margin:0}
@@ -68,10 +68,9 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
 (function(){
   // Repassa utm_* e fbclid do anúncio para o site principal, para a venda continuar ligada à campanha.
   try{var q=location.search;if(q)document.querySelectorAll('a.cta').forEach(function(a){a.href=a.href.split('?')[0]+q;});}catch(e){}
-  // Sem zoom (iOS ignora user-scalable): bloqueia pinça e toque duplo.
+  // Sem zoom (iOS ignora user-scalable): bloqueia a pinça. O toque duplo já não dá zoom por causa do touch-action da página.
   ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
   document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
-  var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<350)e.preventDefault();lt=n;},{passive:false});
   document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault();},{passive:false});
   // Rastreamento (mesmos IDs do site principal), carregado só depois da página pronta para não pesar.
   function track(){
@@ -140,12 +139,17 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
   try{var bt=document.querySelector('.btn');if('IntersectionObserver'in window&&bt){new IntersectionObserver(function(en,o){if(en[0].isIntersecting){ev2('VeuBotao');T.ev('click','Viu o botão Participe aqui');o.disconnect();}},{threshold:.6}).observe(bt);}}catch(e){}
   var left=0;function bye(){if(left)return;left=1;var sec=Math.round((Date.now()-t0)/1000);try{window.clarity&&clarity('set','segundos_na_pagina',String(sec));}catch(e){}try{window.fbq&&fbq('trackCustom','Saiu',{segundos:sec,clicou:!!sent.Clicou});}catch(e){}}
   document.addEventListener('visibilitychange',function(){if(document.hidden)bye();});window.addEventListener('pagehide',bye);
-  // Clique no botão: registra antes de sair para o site principal.
-  document.querySelectorAll('a.cta').forEach(function(a){a.addEventListener('click',function(){
-    try{T.ev('click',a.classList.contains('mini')?'Quero participar (topo)':'Participe aqui (botão)');T.send(true);}catch(e){}
-    try{sent.Clicou=1;window.fbq&&fbq('trackCustom','LandingClick',{origem:a.classList.contains('mini')?'topo':'botao'});}catch(e){}
-    try{window.clarity&&clarity('event','clique_participar');}catch(e){}
-  });});
+  // Qualquer toque na página (imagem, logo, botões, fundo) leva direto ao site da rifa. Registra antes de sair.
+  var going=0,cta=document.querySelector('a.cta');
+  document.addEventListener('click',function(e){
+    if(going)return;going=1;e.preventDefault();
+    var t=e.target,o=t.closest&&t.closest('.mini')?'topo':t.closest&&t.closest('.btn')?'botao':t.closest&&t.closest('.logo-svg')?'logo':t.closest&&t.closest('.hero')?'imagem':'fundo';
+    var nome={topo:'Quero participar (topo)',botao:'Participe aqui (botão)',logo:'Logo',imagem:'Imagem',fundo:'Fundo da página'}[o];
+    try{T.ev('click',nome);T.send(true);}catch(x){}
+    try{sent.Clicou=1;window.fbq&&fbq('trackCustom','LandingClick',{origem:o});}catch(x){}
+    try{window.clarity&&clarity('event','clique_participar');}catch(x){}
+    location.href=cta.href;
+  });
 })();
 </script>
 </body>
