@@ -36,11 +36,13 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
 .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:76px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font:700 24px "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;box-shadow:0 10px 28px rgba(22,123,74,.5);transition:transform .15s;touch-action:manipulation}
 .btn::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-150%) skewX(-20deg);animation:shine 3.2s infinite;will-change:transform}
 .btn:active{transform:scale(.98)}
+.all{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:block;background:transparent;touch-action:manipulation}
 @keyframes shine{0%,60%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="cta all" href="https://mcacoes.com.br/pcx" aria-label="Participar"></a>
 <header class="bar">
   <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1715 297" role="img" aria-label="MC Ações">
 <defs>
@@ -143,7 +145,7 @@ header.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(64px + env
   var going=0,cta=document.querySelector('a.cta');
   document.addEventListener('click',function(e){
     if(going)return;going=1;e.preventDefault();
-    var t=e.target,o=t.closest&&t.closest('.mini')?'topo':t.closest&&t.closest('.btn')?'botao':t.closest&&t.closest('.logo-svg')?'logo':t.closest&&t.closest('.hero')?'imagem':'fundo';
+    var els=document.elementsFromPoint?document.elementsFromPoint(e.clientX,e.clientY):[],has=function(c){return els.some(function(x){return x.classList&&(x.classList.contains(c)||(c==='logo-svg'&&x.closest&&x.closest('.logo-svg')))});},o=has('mini')?'topo':has('btn')?'botao':has('logo-svg')?'logo':has('hero')?'imagem':'fundo';
     var nome={topo:'Quero participar (topo)',botao:'Participe aqui (botão)',logo:'Logo',imagem:'Imagem',fundo:'Fundo da página'}[o];
     try{T.ev('click',nome);T.send(true);}catch(x){}
     try{sent.Clicou=1;window.fbq&&fbq('trackCustom','LandingClick',{origem:o});}catch(x){}
